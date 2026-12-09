@@ -41,6 +41,18 @@
           self.nixosModules.qwen4
           { services.qwen4 = { enable = true; mode = "fast"; }; }
         ];
+        flashnext = sparkSystem [
+          self.nixosModules.flashnext
+          { services.flashnext.enable = true; }
+        ];
+        # Installed beside qwen4, started by hand.
+        flashnext-manual = sparkSystem [
+          self.nixosModules.default
+          {
+            services.qwen4.enable = true;
+            services.flashnext = { enable = true; autoStart = false; };
+          }
+        ];
       };
 
       forSystems = lib.genAttrs [ "aarch64-linux" "x86_64-linux" ];
@@ -49,9 +61,11 @@
       nixosModules = {
         lemonade = ./modules/lemonade.nix;
         qwen4 = ./modules/qwen4;
+        flashnext = ./modules/flashnext.nix;
         default.imports = [
           self.nixosModules.lemonade
           self.nixosModules.qwen4
+          self.nixosModules.flashnext
         ];
       };
 
