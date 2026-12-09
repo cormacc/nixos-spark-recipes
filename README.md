@@ -1,6 +1,6 @@
 # nixos-spark-recipes
 
-NixOS packages and modules for local inference on the NVIDIA DGX Spark (GB10, aarch64-linux). This is a private staging repository: the target is a contribution to [graham33/nixos-dgx-spark](https://github.com/graham33/nixos-dgx-spark), whose host module these modules expect.
+NixOS packages and modules for local inference on the NVIDIA DGX Spark (GB10, aarch64-linux). This is a staging repository: the target is a contribution to [graham33/nixos-dgx-spark](https://github.com/graham33/nixos-dgx-spark), whose host module these modules expect.
 
 ## Outputs
 
@@ -19,7 +19,7 @@ The modules take their packages from the importing system. Evaluate the host wit
   inputs = {
     dgx-spark.url = "github:graham33/nixos-dgx-spark";
     spark-recipes = {
-      url = "git+ssh://git@github.com/cormacc/nixos-spark-recipes";
+      url = "github:cormacc/nixos-spark-recipes";
       inputs.dgx-spark.follows = "dgx-spark";
     };
   };
@@ -63,7 +63,7 @@ Quality gate: the standard mode passed all 38 runs without a loop. The fast mode
 
 This repository is MIT-licensed (see [LICENSE](LICENSE)). `pkgs/lemonade-server` is adapted from [noamsto/nix-amd-ai](https://github.com/noamsto/nix-amd-ai) `pkgs/lemonade` (MIT, Copyright (c) 2026 Noam Stolero).
 
-prestonlogan/Qwen4-35B-Single-DGX-Spark has no licence file. The modules fetch its `tools/` directory and prestonlogan/hibana at pinned commits with `fetchFromGitHub`, and this repository holds no copy of them. Resolve their licence before this repository is made public or contributed upstream.
+The modules fetch the `tools/` directory of [prestonlogan/Qwen4-35B-Single-DGX-Spark](https://github.com/prestonlogan/Qwen4-35B-Single-DGX-Spark) and the Hibana source of [prestonlogan/hibana](https://github.com/prestonlogan/hibana) (Apache-2.0, a fork of sharar-project/hibana) at pinned commits with `fetchFromGitHub`. This repository holds no copy of either. The recipe repository has no licence file at the pinned commit, so its terms of use are not known; a contribution upstream waits for that answer.
 
 ## Development
 
