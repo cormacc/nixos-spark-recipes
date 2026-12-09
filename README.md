@@ -1,6 +1,17 @@
 # nixos-spark-recipes
 
-NixOS packages and modules for local inference on the NVIDIA DGX Spark (GB10, aarch64-linux). This is a staging repository: the target is a contribution to [graham33/nixos-dgx-spark](https://github.com/graham33/nixos-dgx-spark), whose host module these modules expect.
+NixOS packages and modules for local inference on the NVIDIA DGX Spark (GB10, aarch64-linux).
+
+This is a personal playground, building on top of the excellent [graham33/nixos-dgx-spark](https://github.com/graham33/nixos-dgx-spark), whose host module these modules expect.
+
+Currently it includes the following
+
+- A package for [lemonade server](https://lemonade-server.ai/)
+- Flake-based services for two variants of an optimised recipe for running Qwen4-35B-A3B published by Preston Logan [here](https://github.com/prestonlogan/Qwen4-35B-Single-DGX-Spark)
+
+## AI usage disclaimer
+
+(Pretty self-evidently) this is mostly developed by robot. This preamble was written by a human, and the remaining content by the robot.
 
 ## Outputs
 
